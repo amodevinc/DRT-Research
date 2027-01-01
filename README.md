@@ -1,278 +1,87 @@
-# DRT Research Platform
+# On-demand transit dispatch
 
-## Overview
+Would you walk two blocks in the rain to save two and a half minutes? In this simulation, the rider has luggage. **They turn down the faster pickup.**
 
-The Demand Responsive Transportation (DRT) Research Platform is a comprehensive simulation environment for studying various dispatch strategies, routing algorithms, and service configurations in demand-responsive transportation systems. This platform enables researchers and practitioners to evaluate different operational strategies, optimize fleet management, and analyze service performance under various scenarios.
+<a href="#replay-the-morning">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/amodevinc/DRT-Research/master/docs/dispatch/decision-mobile.svg">
+    <img src="docs/dispatch/decision.svg" width="100%" alt="Synthetic request 02. Greedy dispatch offers a shared stop in 4 minutes 30 seconds. The rider declines. Thompson sampling offers a curb pickup in 7 minutes. The rider accepts.">
+  </picture>
+</a>
 
-## Table of Contents
+[Try the browser model](https://alainmorris.com/projects/drt-mobility-simulation#model-heading) · [Replay the morning](#replay-the-morning) · [Inspect the policies](scripts/dispatch_demo.py) · [Run the experiment](#run-the-experiment)
 
-- [System Architecture](#system-architecture)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Running Simulations](#running-simulations)
-  - [Basic Usage](#basic-usage)
-  - [Command-line Options](#command-line-options)
-- [Configuration](#configuration)
-  - [Study Configuration](#study-configuration)
-  - [Parameter Sets](#parameter-sets)
-  - [Creating Your Own Experiment](#creating-your-own-experiment)
-- [Post-Analysis](#post-analysis)
-- [Directory Structure](#directory-structure)
-- [Core Components](#core-components)
-- [Extending the Platform](#extending-the-platform)
+I built a demand-responsive transport simulator to study what happens when riders can refuse an offer. **Mean wait only counts riders who get a ride.** A policy can look fast while leaving more people behind.
 
-## System Architecture
+My [original study](https://alainmorris.com/projects/drt-mobility-simulation) compared greedy dispatch, LinUCB and Thompson sampling across **900 runs and 45 scenarios**. The replay below is a separate, smaller experiment. It uses the simulator’s [event queue](drt_sim/core/events/manager.py), three vans and synthetic requests so you can inspect every decision without a dataset.
 
-The DRT Research Platform implements a hierarchical execution structure:
+## Replay the morning
 
-1. **Study Runner** (`run_simulation.py`): Top-level coordinator for simulation studies
-   - Manages MLflow experiment tracking and configuration
-   - Handles parameter set management and execution
-   - Coordinates parallel or sequential execution
+[Open the replay file](docs/dispatch/replay.html), select **Download raw file** on GitHub and open the saved HTML in a browser. It works offline.
 
-2. **Simulation Runner** (`SimulationRunner`): Manages individual simulation runs and replications
-   - Handles MLflow run tracking and metrics collection
-   - Controls replication execution
-   - Aggregates results and performs analysis
+1. Start at **Rain, request 02**. Greedy and LinUCB both offer the shared stop. The walk takes 2 minutes 40 seconds, included in the pickup time.
+2. Select **Thompson** and expand **Why did Thompson choose this pickup?** Its exploration draw puts the curb ahead. The rider accepts, tying up van 2 until 08:16:25.
+3. Jump to **request 34**. Thompson’s fleet can no longer reach this rider within 12 minutes. Switch between policies to compare their remaining options.
 
-3. **Simulation Orchestrator** (`SimulationOrchestrator`): Core simulation coordinator
-   - Manages simulation components and flow
-   - Handles event processing and state management
-   - Coordinates between handlers and managers
+Each policy gets the same requests and its own fleet. The replay shows one shift per condition, using seed 0. Each rider receives at most one offer per policy.
 
-The simulation follows an event-driven architecture with the following key components:
+## Who gets a ride?
 
-- **Event System**: Manages events with different priority levels
-- **State Management**: Tracks and updates system state through specialized workers
-- **Service Components**: Handles demand, routing, and network management
-- **Monitoring & Metrics**: Collects and analyzes performance metrics
+Across 20 rainy shifts, Thompson sampling served **77 more riders** than greedy dispatch. Mean wait for served riders rose by **3.51 minutes**. The curb pickups also kept vans busy longer, leaving 82 requests without an offer.
 
-## Getting Started
+| Policy in rain | Served out of 800 | Declined | No offer | Mean wait |
+| --- | ---: | ---: | ---: | ---: |
+| Greedy | 390 | 410 | 0 | 3.42 min |
+| LinUCB | 463 | 250 | 87 | 7.43 min |
+| Thompson sampling | 467 | 251 | 82 | 6.93 min |
 
-### Prerequisites
+**Change only the weather.** The same 40 requests arrive in the same order in each pair of dry and rainy shifts. In rain, Thompson served more riders than greedy in 18 of 20 shifts. In dry rush hour it did so in 8 of 20.
 
-- Python 3.8 or higher
-- Required Python packages (see `requirements.txt`)
-- MLflow for experiment tracking
+<img src="docs/dispatch/pairs.svg" width="100%" alt="Each dot compares one pair of shifts. In dry weather Thompson served more riders in 8 shifts, the same in 5 and fewer in 7. In rain it served more in 18 shifts, the same in one and fewer in one.">
 
-### Installation
+The model makes walking less attractive in rain. Changing that assumption can change the result. [Inspect all 180 shifts](docs/dispatch/shifts.csv), including off-peak service.
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd drt-research-platform
-   ```
+## Run the experiment
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Running Simulations
-
-### Basic Usage
-
-The main entry point for running simulations is the `run_simulation.py` script in the `scripts` directory:
+The example uses Python 3.11 and the standard library. Run these commands from a terminal.
 
 ```bash
-python -m drt_research_platform.scripts.run_simulation <study_name>
+git clone https://github.com/amodevinc/DRT-Research.git
+cd DRT-Research
+python3 -m scripts.dispatch_demo --check
+python3 -m unittest discover -s tests
 ```
 
-Where `<study_name>` corresponds to the `name` field in the configuration file in the `studies/configs` directory.
+The first Python command runs 6,240 dispatch decisions and checks the saved results, chart and replay data. To try a different penalty for walking in rain, edit `walking_cost` in [accepts](scripts/dispatch_demo.py) and run `python3 -m scripts.dispatch_demo` without flags. It prints the comparison and leaves the saved example intact.
 
-### Command-line Options
+<details>
+<summary><strong>How the policies learn</strong></summary>
 
-The `run_simulation.py` script supports several command-line options:
+**Greedy** chooses the earliest feasible pickup. A tie goes to the shorter drive.
 
-- `--output-dir`: Directory for simulation outputs (default: `studies/results`)
-- `--parameter-sets`, `-p`: Specific parameter sets to run (default: all)
-- `--max-parallel`: Maximum number of parallel simulations
-- `--parallel`: Run parameter sets in parallel
+**LinUCB** and **Thompson sampling** learn separate linear models for the shared stop and the curb. The inputs are a constant, pickup time divided by 720 seconds, walk time divided by 160 seconds, luggage and rain. Each model starts with an identity matrix and zero reward history. Only the chosen model updates, with 1 for acceptance or 0 for refusal. No offer means no feedback.
 
-Running in parallel might be buggy so it's recommended to run without the parallel flag until the system is properly debugged for parallel runs.
+Both policies start with the estimated reward and subtract a driving cost of `0.25 × drive_seconds / 420`. LinUCB adds 0.4 times the uncertainty. Thompson sampling adds a zero-mean Gaussian draw with a standard deviation of 0.4 times the uncertainty. The highest score wins. The scores in the replay are from before the response.
 
-Example:
-```bash
-python -m drt_research_platform.scripts.run_simulation fleet_optimization
-```
+The policies learn from acceptance. They have no direct reward for serving a future rider. [See the implementation](scripts/dispatch_demo.py) and [decision tests](tests/test_dispatch_demo.py).
 
-## Configuration
+</details>
 
-### Study Configuration
+<details>
+<summary><strong>How the simulation measures service</strong></summary>
 
-Study configurations are defined in YAML files located in the `studies/configs` directory. Each configuration file defines a complete study with multiple parameter sets.
+There are 20 seeds, three policies and three conditions. Each shift starts with fresh models and three vans at a station. Requests arrive over 75 minutes. Rush hour and rain have 40 requests each. Off-peak has 24. Each policy faces the same hidden random draw per rider for a given seed and condition.
 
-The configuration structure includes:
+The earliest available van drives 30 seconds per block along the main road and 75 seconds per block on side streets. Walking takes 80 seconds per block. The pickup time is the later of the rider’s arrival and the van’s arrival. Options over 12 minutes drop out.
 
-- **Study metadata**: name, description, version, authors, tags
-- **MLflow configuration**: Tracking URI, experiment name, artifact location
-- **Execution settings**: Parallelization, error handling
-- **Simulation settings**: Time parameters, random seed
-- **Base configuration**: Network, demand, service, and algorithm settings
-- **Parameter sets**: Specific configurations to evaluate
+For times in minutes, the probability of accepting is `sigmoid(3 − 0.19 × wait − (0.32 + 0.65 × rain + 0.90 × luggage) × walk)`. These coefficients are assumptions. Each accepted trip reserves one van for pickup, 30 seconds of boarding and the drive back to the station. Trips can finish after the last arrival. There is no pooling, cancellation or second offer.
 
-### Parameter Sets
+Service rate counts accepted trips divided by all requests. Mean wait divides total seconds from request to pickup by accepted trips, then converts to minutes. Served riders can differ across policies.
 
-Parameter sets define specific configurations to be evaluated within a study. Each parameter set can override any settings from the base configuration and includes:
+</details>
 
-- **Metadata**: Name, description, tags
-- **Replications**: Number of simulation runs with different random seeds
-- **Vehicle configuration**: Fleet size, capacity, depot locations
-- **Matching configuration**: Assignment method, constraints, weights
+## The research platform
 
-### Creating Your Own Experiment
+In the [original study](https://alainmorris.com/projects/drt-mobility-simulation), LinUCB reduced wait relative to greedy dispatch and Thompson sampling improved service rate the most. In this smaller experiment greedy has the shortest mean wait in all three conditions. The simplified network, pickup choices and acceptance rules make this a different test. The historical run records are outside this example.
 
-To create your own experiment:
-
-1. Create a new YAML configuration file in `studies/configs/`
-2. Define the study metadata, MLflow configuration, and execution settings
-3. Configure the base settings for network, demand, service, and algorithms
-4. Define parameter sets with specific configurations to evaluate
-5. Run the simulation using the `run_simulation.py` script
-
-Example minimal configuration:
-
-```yaml
-name: my_experiment
-description: "My custom experiment"
-version: "1.0.0"
-authors:
-  - "Your Name"
-
-mlflow:
-  tracking_uri: "sqlite:///studies/mlflow.db"
-  experiment_name: "My Experiment"
-  artifact_location: "studies/artifacts"
-
-execution:
-  distributed: false
-  max_parallel: 2
-
-simulation:
-  start_time: "2024-01-01 07:00:00"
-  end_time: "2024-01-01 19:00:00"
-  warm_up_duration: 1800
-  time_step: 1
-
-base_config:
-  # Define base configuration here
-  
-parameter_sets:
-  my_parameter_set:
-    name: "my_parameter_set"
-    description: "My parameter set"
-    replications: 3
-    # Override specific parameters here
-```
-
-## Post-Analysis
-
-The platform includes a comprehensive post-analysis script (`post_analysis.py`) for analyzing simulation results:
-
-```bash
-python -m drt_research_platform.scripts.post_analysis --input-path <path_to_results> --output-dir <output_directory>
-```
-
-The post-analysis script generates various visualizations and metrics, including:
-
-- Vehicle performance analysis
-- Passenger experience metrics
-- Service efficiency indicators
-- Request rejection analysis
-- Spatial pattern analysis
-- System performance metrics
-
-### Result Files
-
-After running a simulation, the result files are stored in parquet format at:
-```
-studies/results/<study_name>/<date_of_run>/<parameter_set>/archive/
-```
-
-These parquet files contain granular metrics logged during the running of the simulation that can be analyzed using the post-analysis script or other data analysis tools. The structured format allows for efficient querying and processing of large simulation datasets.
-
-## Directory Structure
-
-```
-drt_research_platform/
-├── data/                      # Input data for simulations
-│   ├── candidate_stops/       # Candidate stop locations
-│   ├── demands/               # Demand data files
-│   └── networks/              # Network data files
-├── drt_sim/                   # Core simulation package
-│   ├── algorithms/            # Implementation of algorithms
-│   │   ├── base_interfaces/   # Base interfaces for algorithms
-│   │   ├── matching/          # Matching algorithms
-│   │   ├── optimization/      # Optimization algorithms
-│   │   ├── routing/           # Routing algorithms
-│   │   ├── stop/              # Stop selection and assignment
-│   │   └── user_acceptance_models/ # User acceptance models
-│   ├── config/                # Configuration handling
-│   ├── core/                  # Core simulation components
-│   │   ├── coordination/      # Coordination mechanisms
-│   │   ├── demand/            # Demand generation and management
-│   │   ├── events/            # Event system
-│   │   ├── monitoring/        # Metrics and monitoring
-│   │   ├── simulation/        # Simulation engine
-│   │   ├── state/             # State management
-│   │   └── user/              # User behavior models
-│   ├── handlers/              # Event handlers
-│   ├── integration/           # External integrations
-│   ├── models/                # Data models
-│   │   └── state/             # State models
-│   ├── network/               # Network management
-│   ├── runners/               # Simulation runners
-│   └── utils/                 # Utility functions
-├── scripts/                   # Execution and analysis scripts
-│   ├── run_simulation.py      # Main simulation runner
-│   ├── post_analysis.py       # Post-simulation analysis
-│   └── other utility scripts
-├── studies/                   # Study configurations and results
-│   ├── artifacts/             # MLflow artifacts
-│   └── configs/               # Study configuration files
-└── requirements.txt           # Package dependencies
-```
-
-## Core Components
-
-### Simulation Engine
-
-The simulation engine manages time progression and event processing, executing simulation steps with transaction support and tracking performance metrics.
-
-### Event System
-
-The event-driven architecture uses an `EventManager` to handle events with different priority levels (CRITICAL, HIGH, NORMAL) and provides transaction support for atomic operations.
-
-### State Management
-
-The state management system uses a `StateManager` with specialized workers for different entities (requests, vehicles, passengers, routes, stops) and supports transactions with commit/rollback capabilities.
-
-### Handlers
-
-The platform includes specialized handlers for different aspects of the simulation:
-
-- **Request Handler**: Processes transportation requests
-- **Vehicle Handler**: Manages vehicle dispatching and movements
-- **Passenger Handler**: Manages passenger journeys
-- **Stop Handler**: Determines and manages virtual stops
-- **Matching Handler**: Matches requests to vehicles
-
-### Algorithms
-
-The platform supports various algorithms for different aspects of DRT operations:
-
-- **Matching Algorithms**: Insertion, auction-based, batch matching
-- **Routing Algorithms**: Dijkstra, time-dependent routing, genetic algorithms
-- **Stop Selection**: Coverage-based, demand-based
-- **Stop Assignment**: Nearest, multi-objective, accessibility-based
-
-## Extending the Platform
-
-The DRT Research Platform is designed to be extensible. You can:
-
-1. **Add new algorithms**: Implement the appropriate base interface in the `algorithms` package
-2. **Create custom metrics**: Extend the metrics system in the `monitoring` package
-3. **Implement new demand generators**: Add to the `demand` package
-4. **Develop custom event handlers**: Create new handlers in the `handlers` package
-
+The full simulator supports network routing, vehicle assignment and replicated studies. Follow a request through the [orchestrator](drt_sim/core/simulation/orchestrator.py), [route insertion](drt_sim/algorithms/matching/assignment/insertion.py) and [state manager](drt_sim/core/state/manager.py), or read the [platform guide](docs/platform.md) for study configuration, MLflow and post-analysis.

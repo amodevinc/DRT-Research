@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 365" width="740" height="365" role="img" aria-labelledby="title desc">
+<title id="title">Riders served by Thompson sampling minus riders served by greedy dispatch</title>
+<desc id="desc">Each dot represents one matched pair of synthetic shifts. Dots to the right of zero mean Thompson served more riders.</desc>
+<rect width="740" height="365" rx="9" fill="#f9f8f2"/>
+<g fill="#112f42" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+<text x="23" y="36" font-size="23" font-weight="650">Difference in riders served per shift</text>
+<text x="23" y="63" fill="#455b65" font-size="17">Thompson sampling minus greedy dispatch</text>
+<circle cx="506" cy="56" r="7" fill="#145eab"/>
+<text x="522" y="62" font-size="17">One pair of shifts</text>
+<path d="M208.0 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="208.0" y="343" text-anchor="middle" font-size="17">-5</text>
+<path d="M245.23 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="245.23" y="343" text-anchor="middle" font-size="17">-4</text>
+<path d="M282.46 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="282.46" y="343" text-anchor="middle" font-size="17">-3</text>
+<path d="M319.69 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="319.69" y="343" text-anchor="middle" font-size="17">-2</text>
+<path d="M356.92 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="356.92" y="343" text-anchor="middle" font-size="17">-1</text>
+<path d="M394.15 88V314" stroke="#112f42" stroke-width="1.8"/>
+<text x="394.15" y="343" text-anchor="middle" font-size="18" font-weight="700">0</text>
+<path d="M431.38 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="431.38" y="343" text-anchor="middle" font-size="17">+1</text>
+<path d="M468.62 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="468.62" y="343" text-anchor="middle" font-size="17">+2</text>
+<path d="M505.85 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="505.85" y="343" text-anchor="middle" font-size="17">+3</text>
+<path d="M543.08 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="543.08" y="343" text-anchor="middle" font-size="17">+4</text>
+<path d="M580.31 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="580.31" y="343" text-anchor="middle" font-size="17">+5</text>
+<path d="M617.54 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="617.54" y="343" text-anchor="middle" font-size="17">+6</text>
+<path d="M654.77 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="654.77" y="343" text-anchor="middle" font-size="17">+7</text>
+<path d="M692.0 88V314" stroke="#d8dcd7" stroke-width="1"/>
+<text x="692.0" y="343" text-anchor="middle" font-size="17">+8</text>
+<text x="23" y="149" font-size="24" font-weight="650">Dry</text>
+<text x="23" y="175" font-size="16" fill="#455b65">Ahead in 8 of 20</text>
+<path d="M183 195H716" stroke="#a5b3b3"/>
+<circle cx="208.0" cy="183.00" r="8.00" fill="#145eab"/>
+<circle cx="319.69" cy="183.00" r="8.00" fill="#145eab"/>
+<circle cx="319.69" cy="164.00" r="8.00" fill="#145eab"/>
+<circle cx="319.69" cy="145.00" r="8.00" fill="#145eab"/>
+<circle cx="319.69" cy="126.00" r="8.00" fill="#145eab"/>
+<circle cx="356.92" cy="183.00" r="8.00" fill="#145eab"/>
+<circle cx="356.92" cy="164.00" r="8.00" fill="#145eab"/>
+<circle cx="394.15" cy="183.00" r="8.00" fill="#145eab"/>
+<circle cx="394.15" cy="164.00" r="8.00" fill="#145eab"/>
+<circle cx="394.15" cy="145.00" r="8.00" fill="#145eab"/>
+<circle cx="394.15" cy="126.00" r="8.00" fill="#145eab"/>
+<circle cx="394.15" cy="107.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="183.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="164.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="145.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="126.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="107.00" r="8.00" fill="#145eab"/>
+<circle cx="468.62" cy="183.00" r="8.00" fill="#145eab"/>
+<circle cx="468.62" cy="164.00" r="8.00" fill="#145eab"/>
+<circle cx="505.85" cy="183.00" r="8.00" fill="#145eab"/>
+<text x="23" y="268" font-size="24" font-weight="650">Rain</text>
+<text x="23" y="294" font-size="16" fill="#455b65">Ahead in 18 of 20</text>
+<path d="M183 314H716" stroke="#a5b3b3"/>
+<circle cx="282.46" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="394.15" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="431.38" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="468.62" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="468.62" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="505.85" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="505.85" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="505.85" cy="264.00" r="8.00" fill="#145eab"/>
+<circle cx="543.08" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="543.08" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="543.08" cy="264.00" r="8.00" fill="#145eab"/>
+<circle cx="580.31" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="580.31" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="617.54" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="617.54" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="654.77" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="692.0" cy="302.00" r="8.00" fill="#145eab"/>
+<circle cx="692.0" cy="283.00" r="8.00" fill="#145eab"/>
+<circle cx="692.0" cy="264.00" r="8.00" fill="#145eab"/>
+</g>
+</svg>
