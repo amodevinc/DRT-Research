@@ -1,0 +1,181 @@
+scenario,policy,seed,requests,served,declined,unavailable,wait_seconds,walk_seconds
+Rush hour,Greedy,0,40,28,12,0,6408,3120
+Rush hour,LinUCB,0,40,29,9,2,10138,2320
+Rush hour,Thompson,0,40,27,9,4,13196,800
+Rush hour,Greedy,1,40,31,9,0,9671,3200
+Rush hour,LinUCB,1,40,32,6,2,14424,2720
+Rush hour,Thompson,1,40,31,7,2,13527,2320
+Rush hour,Greedy,2,40,27,13,0,5142,3120
+Rush hour,LinUCB,2,40,25,10,5,13427,160
+Rush hour,Thompson,2,40,25,10,5,13427,160
+Rush hour,Greedy,3,40,28,12,0,6263,2960
+Rush hour,LinUCB,3,40,25,7,8,12859,160
+Rush hour,Thompson,3,40,28,12,0,6454,2800
+Rush hour,Greedy,4,40,27,13,0,7347,3120
+Rush hour,LinUCB,4,40,27,13,0,7347,3120
+Rush hour,Thompson,4,40,28,11,1,11699,2240
+Rush hour,Greedy,5,40,28,12,0,6746,3040
+Rush hour,LinUCB,5,40,28,12,0,6746,3040
+Rush hour,Thompson,5,40,29,10,1,9094,2880
+Rush hour,Greedy,6,40,27,13,0,6217,3440
+Rush hour,LinUCB,6,40,28,11,1,8101,2880
+Rush hour,Thompson,6,40,27,9,4,10827,1760
+Rush hour,Greedy,7,40,27,13,0,8011,3120
+Rush hour,LinUCB,7,40,28,10,2,10678,2320
+Rush hour,Thompson,7,40,27,8,5,9148,2560
+Rush hour,Greedy,8,40,24,16,0,4728,2800
+Rush hour,LinUCB,8,40,25,15,0,5850,2560
+Rush hour,Thompson,8,40,26,14,0,8290,1840
+Rush hour,Greedy,9,40,28,12,0,6030,3360
+Rush hour,LinUCB,9,40,28,11,1,11760,2240
+Rush hour,Thompson,9,40,28,10,2,11591,1760
+Rush hour,Greedy,10,40,27,13,0,7135,3280
+Rush hour,LinUCB,10,40,26,7,7,14371,1040
+Rush hour,Thompson,10,40,25,12,3,12128,1280
+Rush hour,Greedy,11,40,26,14,0,5306,2880
+Rush hour,LinUCB,11,40,26,14,0,5306,2880
+Rush hour,Thompson,11,40,27,12,1,8831,1680
+Rush hour,Greedy,12,40,30,10,0,6244,3600
+Rush hour,LinUCB,12,40,33,7,0,11961,2800
+Rush hour,Thompson,12,40,32,7,1,9238,2880
+Rush hour,Greedy,13,40,24,16,0,5861,2800
+Rush hour,LinUCB,13,40,24,16,0,5861,2800
+Rush hour,Thompson,13,40,27,13,0,10876,2000
+Rush hour,Greedy,14,40,28,12,0,7739,3280
+Rush hour,LinUCB,14,40,28,12,0,7739,3280
+Rush hour,Thompson,14,40,27,11,2,9291,2000
+Rush hour,Greedy,15,40,26,14,0,8434,3280
+Rush hour,LinUCB,15,40,22,11,7,12191,480
+Rush hour,Thompson,15,40,21,11,8,10714,480
+Rush hour,Greedy,16,40,28,12,0,6408,3520
+Rush hour,LinUCB,16,40,28,12,0,6408,3520
+Rush hour,Thompson,16,40,29,10,1,11039,3040
+Rush hour,Greedy,17,40,28,12,0,6426,3200
+Rush hour,LinUCB,17,40,28,12,0,7421,2720
+Rush hour,Thompson,17,40,26,13,1,9435,1200
+Rush hour,Greedy,18,40,26,12,2,8593,3040
+Rush hour,LinUCB,18,40,26,12,2,8593,3040
+Rush hour,Thompson,18,40,24,10,6,9243,1840
+Rush hour,Greedy,19,40,34,6,0,9000,4000
+Rush hour,LinUCB,19,40,34,6,0,9000,4000
+Rush hour,Thompson,19,40,35,5,0,11609,3440
+Rain,Greedy,0,40,20,20,0,4192,2000
+Rain,LinUCB,0,40,22,14,4,9456,720
+Rain,Thompson,0,40,25,13,2,9432,720
+Rain,Greedy,1,40,28,12,0,8359,2720
+Rain,LinUCB,1,40,27,11,2,10350,1840
+Rain,Thompson,1,40,25,10,5,11302,560
+Rain,Greedy,2,40,22,18,0,4142,2480
+Rain,LinUCB,2,40,25,10,5,13667,0
+Rain,Thompson,2,40,25,10,5,13667,0
+Rain,Greedy,3,40,23,17,0,5050,2320
+Rain,LinUCB,3,40,24,11,5,11728,0
+Rain,Thompson,3,40,24,12,4,11138,160
+Rain,Greedy,4,40,20,20,0,4118,2080
+Rain,LinUCB,4,40,20,20,0,4118,2080
+Rain,Thompson,4,40,23,12,5,9572,960
+Rain,Greedy,5,40,21,19,0,3762,2080
+Rain,LinUCB,5,40,24,10,6,10708,0
+Rain,Thompson,5,40,23,17,0,6578,1600
+Rain,Greedy,6,40,15,25,0,3283,1760
+Rain,LinUCB,6,40,23,11,6,10386,80
+Rain,Thompson,6,40,23,9,8,10167,80
+Rain,Greedy,7,40,17,23,0,3985,1840
+Rain,LinUCB,7,40,23,6,11,10109,0
+Rain,Thompson,7,40,24,7,9,10383,240
+Rain,Greedy,8,40,17,23,0,3068,1840
+Rain,LinUCB,8,40,22,18,0,6872,1040
+Rain,Thompson,8,40,25,15,0,8444,800
+Rain,Greedy,9,40,19,21,0,3208,2080
+Rain,LinUCB,9,40,23,13,4,11403,320
+Rain,Thompson,9,40,23,15,2,8429,1040
+Rain,Greedy,10,40,21,19,0,4340,2400
+Rain,LinUCB,10,40,24,12,4,12649,160
+Rain,Thompson,10,40,22,9,9,10923,240
+Rain,Greedy,11,40,15,25,0,2960,1520
+Rain,LinUCB,11,40,23,14,3,10293,400
+Rain,Thompson,11,40,23,16,1,9045,720
+Rain,Greedy,12,40,22,18,0,4218,2480
+Rain,LinUCB,12,40,27,12,1,12000,1120
+Rain,Thompson,12,40,26,12,2,7786,1520
+Rain,Greedy,13,40,18,22,0,3374,1920
+Rain,LinUCB,13,40,21,13,6,8921,320
+Rain,Thompson,13,40,22,13,5,9815,160
+Rain,Greedy,14,40,18,22,0,3233,2080
+Rain,LinUCB,14,40,23,15,2,9412,320
+Rain,Thompson,14,40,24,15,1,9386,400
+Rain,Greedy,15,40,19,21,0,4028,2160
+Rain,LinUCB,15,40,21,11,8,11183,0
+Rain,Thompson,15,40,19,13,8,9565,0
+Rain,Greedy,16,40,19,21,0,3739,2080
+Rain,LinUCB,16,40,23,14,3,11595,80
+Rain,Thompson,16,40,22,15,3,10911,320
+Rain,Greedy,17,40,17,23,0,3484,1760
+Rain,LinUCB,17,40,25,14,1,11354,80
+Rain,Thompson,17,40,23,16,1,9796,80
+Rain,Greedy,18,40,17,23,0,3384,1760
+Rain,LinUCB,18,40,19,12,9,9518,80
+Rain,Thompson,18,40,19,10,11,10018,240
+Rain,Greedy,19,40,22,18,0,4119,2320
+Rain,LinUCB,19,40,24,9,7,10771,320
+Rain,Thompson,19,40,27,12,1,7961,1200
+Off-peak,Greedy,0,24,17,7,0,3351,1760
+Off-peak,LinUCB,0,24,17,7,0,3501,1600
+Off-peak,Thompson,0,24,17,7,0,3942,1360
+Off-peak,Greedy,1,24,18,6,0,3886,2000
+Off-peak,LinUCB,1,24,18,5,1,6808,160
+Off-peak,Thompson,1,24,18,6,0,4186,1680
+Off-peak,Greedy,2,24,19,5,0,3430,2320
+Off-peak,LinUCB,2,24,19,5,0,3430,2320
+Off-peak,Thompson,2,24,21,3,0,5196,1520
+Off-peak,Greedy,3,24,17,7,0,3231,2080
+Off-peak,LinUCB,3,24,17,7,0,4081,960
+Off-peak,Thompson,3,24,18,6,0,5275,320
+Off-peak,Greedy,4,24,15,9,0,3012,1680
+Off-peak,LinUCB,4,24,15,9,0,3012,1680
+Off-peak,Thompson,4,24,17,7,0,4392,1280
+Off-peak,Greedy,5,24,16,8,0,2970,1840
+Off-peak,LinUCB,5,24,17,7,0,3734,1440
+Off-peak,Thompson,5,24,17,7,0,4369,720
+Off-peak,Greedy,6,24,16,8,0,3180,1840
+Off-peak,LinUCB,6,24,16,8,0,3180,1840
+Off-peak,Thompson,6,24,18,6,0,4935,960
+Off-peak,Greedy,7,24,18,6,0,5234,2160
+Off-peak,LinUCB,7,24,17,6,1,6560,1360
+Off-peak,Thompson,7,24,18,6,0,5609,2080
+Off-peak,Greedy,8,24,17,7,0,2743,2080
+Off-peak,LinUCB,8,24,17,7,0,2743,2080
+Off-peak,Thompson,8,24,18,6,0,5415,480
+Off-peak,Greedy,9,24,19,5,0,4146,2480
+Off-peak,LinUCB,9,24,20,4,0,8856,160
+Off-peak,Thompson,9,24,19,5,0,7415,160
+Off-peak,Greedy,10,24,17,7,0,3218,1920
+Off-peak,LinUCB,10,24,17,7,0,3218,1920
+Off-peak,Thompson,10,24,17,7,0,3218,1920
+Off-peak,Greedy,11,24,18,6,0,3972,2000
+Off-peak,LinUCB,11,24,18,6,0,3972,2000
+Off-peak,Thompson,11,24,18,5,1,6243,640
+Off-peak,Greedy,12,24,15,9,0,2860,1920
+Off-peak,LinUCB,12,24,18,6,0,4311,1600
+Off-peak,Thompson,12,24,15,9,0,2860,1920
+Off-peak,Greedy,13,24,18,6,0,5208,2000
+Off-peak,LinUCB,13,24,18,6,0,5208,2000
+Off-peak,Thompson,13,24,18,6,0,5710,1680
+Off-peak,Greedy,14,24,17,7,0,3562,2240
+Off-peak,LinUCB,14,24,17,7,0,3562,2240
+Off-peak,Thompson,14,24,19,5,0,5621,1760
+Off-peak,Greedy,15,24,13,11,0,3276,1600
+Off-peak,LinUCB,15,24,14,8,2,6663,400
+Off-peak,Thompson,15,24,14,8,2,6573,400
+Off-peak,Greedy,16,24,19,5,0,3405,2320
+Off-peak,LinUCB,16,24,19,5,0,3405,2320
+Off-peak,Thompson,16,24,20,4,0,3960,2080
+Off-peak,Greedy,17,24,17,7,0,3056,1920
+Off-peak,LinUCB,17,24,17,7,0,3056,1920
+Off-peak,Thompson,17,24,18,6,0,5026,880
+Off-peak,Greedy,18,24,14,10,0,3331,1680
+Off-peak,LinUCB,18,24,14,8,2,5994,0
+Off-peak,Thompson,18,24,15,8,1,5206,720
+Off-peak,Greedy,19,24,19,5,0,3771,2480
+Off-peak,LinUCB,19,24,19,5,0,4071,2160
+Off-peak,Thompson,19,24,21,2,1,5974,2240
