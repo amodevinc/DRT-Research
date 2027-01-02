@@ -2,14 +2,14 @@
 
 Would you walk two blocks in the rain to save two and a half minutes? In this simulation, the rider has luggage. **They turn down the faster pickup.**
 
-<a href="#replay-the-morning">
+<a href="https://amodevinc.github.io/amodevinc/dispatch/">
   <picture>
     <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/amodevinc/DRT-Research/master/docs/dispatch/decision-mobile.svg">
     <img src="docs/dispatch/decision.svg" width="100%" alt="Synthetic request 02. Greedy dispatch offers a shared stop in 4 minutes 30 seconds. The rider declines. Thompson sampling offers a curb pickup in 7 minutes. The rider accepts.">
   </picture>
 </a>
 
-[Try the browser model](https://alainmorris.com/projects/drt-mobility-simulation#model-heading) · [Replay the morning](#replay-the-morning) · [Inspect the policies](scripts/dispatch_demo.py) · [Run the experiment](#run-the-experiment)
+**[Replay the morning](https://amodevinc.github.io/amodevinc/dispatch/)** · [Try the smaller model](https://alainmorris.com/projects/drt-mobility-simulation#model-heading) · [Inspect the policies](scripts/dispatch_demo.py) · [Run the experiment](#run-the-experiment)
 
 I built a demand-responsive transport simulator to study what happens when riders can refuse an offer. **Mean wait only counts riders who get a ride.** A policy can look fast while leaving more people behind.
 
@@ -17,7 +17,9 @@ My [original study](https://alainmorris.com/projects/drt-mobility-simulation) co
 
 ## Replay the morning
 
-[Open the replay file](docs/dispatch/replay.html), select **Download raw file** on GitHub and open the saved HTML in a browser. It works offline.
+[Open the replay in your browser](https://amodevinc.github.io/amodevinc/dispatch/). Step through the same 40 requests under three dispatch policies.
+
+[Offline HTML](docs/dispatch/replay.html) · The same example also works without a connection.
 
 1. Start at **Rain, request 02**. Greedy and LinUCB both offer the shared stop. The walk takes 2 minutes 40 seconds, included in the pickup time.
 2. Select **Thompson** and expand **Why did Thompson choose this pickup?** Its exploration draw puts the curb ahead. The rider accepts, tying up van 2 until 08:16:25.
